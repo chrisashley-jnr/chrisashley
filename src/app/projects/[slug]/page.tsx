@@ -36,7 +36,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </Link>
 
       <h1 className="text-sm font-[650] mb-0.5">{project.title}</h1>
-      <p className="text-quiet mb-6">{project.subtitle}</p>
+      <p className="text-quiet mb-6">
+        {project.subtitle}
+        {project.liveUrl && (
+          <>
+            {" · "}
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline decoration-dotted decoration-[#aaa]"
+            >
+              Visit live site ↗
+            </a>
+          </>
+        )}
+      </p>
 
       <SectionHeading>Overview</SectionHeading>
       <p className="text-quiet mb-6">{project.overview}</p>

@@ -4,6 +4,7 @@ export interface Project {
   subtitle: string;
   image: string;
   imageAlt: string;
+  liveUrl?: string;
   overview: string;
   featuresHeading: string;
   features: string[];
@@ -116,6 +117,43 @@ export const projects: Project[] = [
       "Role-based access controls",
     ],
     featured: false,
+  },
+  {
+    slug: "lift-credits",
+    title: "Lift Credits",
+    subtitle: "Rent and asset financing platform",
+    image: "/lift-landing.png",
+    imageAlt: "Lift Credits landing page and asset financing platform",
+    liveUrl: "https://lift-credits-landing-page.netlify.app/",
+    overview:
+      "Web platform for Lift Credits, a rent and asset financing service designed for Africa that enables customers to move in or acquire vehicles and assets while paying monthly instead of facing large upfront costs.",
+    featuresHeading: "Key features",
+    features: [
+      "Interactive monthly payment breakdown for rent and asset financing",
+      "Searchable listings across house rentals, car leases, and purchases",
+      "Status and asset-type filtering with property detail previews",
+      "Monthly payment estimator and early-access waitlist onboarding",
+      "Responsive navigation and clear conversion flows",
+    ],
+    featured: true,
+  },
+  {
+    slug: "lift-credits-admin",
+    title: "Lift Credits Admin Suite",
+    subtitle: "Credit operations and approvals dashboard",
+    image: "/lift-admin.png",
+    imageAlt: "Lift Credits Admin Suite sign-in and operations dashboard",
+    liveUrl: "https://lift-credits-admin-dashboard.netlify.app/",
+    overview:
+      "Internal operations and credit decisioning portal for Lift Credits, built to help the team process financing applications faster, track daily approval activity, and manage risk with confidence.",
+    featuresHeading: "Key features",
+    features: [
+      "Streamlined authentication with account creation and password recovery",
+      "Real-time daily activity summary tracking new and approved applications",
+      "Application review workflow designed for faster credit decisions",
+      "Risk management and financing operations oversight",
+    ],
+    featured: true,
   },
 ];
 

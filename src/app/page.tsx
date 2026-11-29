@@ -1,69 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+import { featuredProjects } from "@/data/projects";
+import ProjectRow from "@/components/ProjectRow";
+import GlassButton from "@/components/GlassButton";
+import Slideshow from "@/components/Slideshow";
+import SectionHeading from "@/components/SectionHeading";
+import ExperienceSection from "@/components/ExperienceSection";
+import ConnectSection from "@/components/ConnectSection";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main
+      id="main"
+      className="w-[min(704px,calc(100%-40px))] mx-auto mt-[46px] mb-16 grid grid-cols-2 gap-x-16 gap-y-8
+                 max-[680px]:mt-7 max-[680px]:grid-cols-[minmax(0,1fr)_auto] max-[680px]:gap-x-4 max-[680px]:gap-y-[22px]"
+    >
+      {/* Identity row */}
+      <div>
+        <h1 className="text-sm leading-[1.35] font-[650]">Christian Ashley</h1>
+        <p className="text-quiet">Product Management &amp; Design</p>
+      </div>
+      <span className="text-quiet self-end text-right">Ghana</span>
+
+      {/* Profile column */}
+      <div className="max-[680px]:col-span-full">
+        {/* Bio */}
+        <div className="[&_p]:text-quiet [&_p]:mb-[11px]">
+          <p>
+            Assistant Product Manager and Product Designer at{" "}
+            <a href="#experience" className="text-ink underline decoration-dotted decoration-[#aaa]">
+              PaySwitch
+            </a>
+            . Previously a freelance Product Manager at SLINT Tech. and Cleva.
+          </p>
+          <p>
+            I work with cross-functional teams to turn business and regulatory requirements into
+            simpler payment products, from merchant onboarding to collections and remittances.
+          </p>
+          <p>
+            Reach me by{" "}
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="mailto:chrisashley1061@gmail.com"
+              className="text-ink underline decoration-dotted decoration-[#aaa]"
             >
-              Templates
+              email
             </a>{" "}
-            or the{" "}
+            or on{" "}
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://www.linkedin.com/in/chrisashleyjnr"
+              className="text-ink underline decoration-dotted decoration-[#aaa]"
             >
-              Learning
-            </a>{" "}
-            center.
+              LinkedIn
+            </a>
+            .{" "}
+            <a
+              href="/Christian_Ashley_CV.pdf"
+              download
+              className="text-ink underline decoration-dotted decoration-[#aaa]"
+            >
+              Download CV
+            </a>
+            .
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Featured projects */}
+        <section id="work" className="mt-[30px]">
+          <SectionHeading>Featured</SectionHeading>
+          <div className="grid gap-2">
+            {featuredProjects.map((project) => (
+              <ProjectRow key={project.slug} project={project} />
+            ))}
+          </div>
+          <GlassButton href="/projects/archive" className="mt-2.5">
+            Full project archive
+          </GlassButton>
+        </section>
+
+        {/* Experience */}
+        <div className="mt-[30px]">
+          <ExperienceSection />
         </div>
-      </main>
-    </div>
+
+        {/* Connect */}
+        <div className="mt-[30px]">
+          <ConnectSection />
+        </div>
+      </div>
+
+      {/* Sidebar slideshow */}
+      <div className="max-[680px]:col-span-full max-[680px]:row-start-2">
+        <Slideshow projects={featuredProjects} />
+      </div>
+
+      {/* Footer */}
+      <footer className="col-span-full text-xs text-quiet">Christian Ashley · Ghana</footer>
+    </main>
   );
 }
